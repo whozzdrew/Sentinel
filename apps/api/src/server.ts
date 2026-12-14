@@ -1,7 +1,9 @@
 import crypto from 'node:crypto';
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
 import {
   analyzePullRequest,
   askSecurityAssistant,
@@ -1798,6 +1800,29 @@ export function createApp(db: DatabaseSync): { app: Express; scanWorker: ScanWor
       res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
     }
   });
+
+  // ---------------------------------------------------------------------------
+  // STATIC FRONTEND SERVING (Production single-service deployment)
+  // ---------------------------------------------------------------------------
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const repoRoot = path.resolve(__dirname, '../../..');
+  const webDist = path.join(repoRoot, 'apps/web/dist');
+  const marketingDist = path.join(repoRoot, 'apps/marketing/dist');
+
+  if (fsSync.existsSync(marketingDist)) {
+    app.use('/marketing', express.static(marketingDist));
+    app.get('/marketing/*', (_req, res) => {
+      res.sendFile(path.join(marketingDist, 'index.html'));
+    });
+  }
+
+  if (fsSync.existsSync(webDist)) {
+    app.use(express.static(webDist));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/')) return next();
+      res.sendFile(path.join(webDist, 'index.html'));
+    });
+  }
 
   return { app, scanWorker };
 }
