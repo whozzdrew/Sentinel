@@ -1,0 +1,193 @@
+/* Sentinel Design System — Tokens
+ * Distinctive, developer-first cybersecurity aesthetic.
+ * Light theme primary; crisp dark theme via [data-theme="dark"].
+ */
+
+:root,
+[data-theme="light"] {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Surfaces */
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f8f9fb;
+  --bg-muted: #f1f3f6;
+  --bg-elevated: #ffffff;
+  --bg-sidebar: #f7f8fa;
+  --bg-code: #f6f8fa;
+  --bg-hover: #eef1f5;
+  --bg-active: #e6ebf2;
+
+  /* Borders */
+  --border-subtle: #e8ecf1;
+  --border-default: #d8dee6;
+  --border-strong: #bcc5d3;
+
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Brand Accent — Restrained Steel Slate / Cobalt */
+  --accent-primary: #0f4c81;
+  --accent-primary-hover: #0b3b66;
+  --accent-subtle: #edf4fb;
+  --accent-border: #bfd8f0;
+  --accent-text: #0f4c81;
+
+  /* Semantic Severities */
+  --sev-critical: #c81e1e;
+  --sev-critical-bg: #fef2f2;
+  --sev-critical-border: #fecaca;
+
+  --sev-high: #c2410c;
+  --sev-high-bg: #fff7ed;
+  --sev-high-border: #fed7aa;
+
+  --sev-medium: #a16207;
+  --sev-medium-bg: #fefce8;
+  --sev-medium-border: #fef08a;
+
+  --sev-low: #1d4ed8;
+  --sev-low-bg: #eff6ff;
+  --sev-low-border: #bfdbfe;
+
+  --sev-info: #475569;
+  --sev-info-bg: #f1f5f9;
+  --sev-info-border: #cbd5e1;
+
+  --status-success: #15803d;
+  --status-success-bg: #f0fdf4;
+  --status-success-border: #bbf7d0;
+
+  /* Diff Colors */
+  --diff-add-bg: #ecfdf3;
+  --diff-add-gutter: #d1fae5;
+  --diff-add-text: #14532d;
+  --diff-del-bg: #fef2f2;
+  --diff-del-gutter: #fee2e2;
+  --diff-del-text: #7f1d1d;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  /* Radii — Tight, technical */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Spacing & Layout */
+  --sidebar-width: 232px;
+  --topbar-height: 52px;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0c1017;
+  --bg-subtle: #111620;
+  --bg-muted: #171e2b;
+  --bg-elevated: #141a26;
+  --bg-sidebar: #0e131c;
+  --bg-code: #0a0e14;
+  --bg-hover: #1b2434;
+  --bg-active: #222e42;
+
+  --border-subtle: #1c2534;
+  --border-default: #263144;
+  --border-strong: #37455e;
+
+  --text-primary: #e6edf5;
+  --text-secondary: #9fb0c7;
+  --text-muted: #7688a1;
+  --text-faint: #52627a;
+  --text-inverse: #0c1017;
+
+  --accent-primary: #3b82c4;
+  --accent-primary-hover: #5397d6;
+  --accent-subtle: rgba(59, 130, 196, 0.14);
+  --accent-border: rgba(59, 130, 196, 0.35);
+  --accent-text: #7cb6eb;
+
+  --sev-critical: #f87171;
+  --sev-critical-bg: rgba(220, 38, 38, 0.14);
+  --sev-critical-border: rgba(248, 113, 113, 0.32);
+
+  --sev-high: #fb923c;
+  --sev-high-bg: rgba(234, 88, 12, 0.14);
+  --sev-high-border: rgba(251, 146, 60, 0.32);
+
+  --sev-medium: #facc15;
+  --sev-medium-bg: rgba(202, 138, 4, 0.14);
+  --sev-medium-border: rgba(250, 204, 21, 0.3);
+
+  --sev-low: #60a5fa;
+  --sev-low-bg: rgba(37, 99, 235, 0.14);
+  --sev-low-border: rgba(96, 165, 250, 0.3);
+
+  --sev-info: #94a3b8;
+  --sev-info-bg: rgba(148, 163, 184, 0.12);
+  --sev-info-border: rgba(148, 163, 184, 0.28);
+
+  --status-success: #4ade80;
+  --status-success-bg: rgba(22, 163, 74, 0.14);
+  --status-success-border: rgba(74, 222, 128, 0.3);
+
+  --diff-add-bg: rgba(22, 163, 74, 0.14);
+  --diff-add-gutter: rgba(22, 163, 74, 0.24);
+  --diff-add-text: #86efac;
+  --diff-del-bg: rgba(220, 38, 38, 0.14);
+  --diff-del-gutter: rgba(220, 38, 38, 0.24);
+  --diff-del-text: #fca5a5;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}

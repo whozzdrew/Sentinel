@@ -1,0 +1,52 @@
+name: Build & Test Sentinel Website
+
+on:
+  push:
+    branches:
+      - website
+      - main
+  pull_request:
+    branches:
+      - website
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build & Test Sentinel Web, API & Marketing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile --config.strictDepBuilds=false
+
+      - name: Build all packages and web apps
+        run: pnpm build
+
+      - name: Run automated test suite
+        run: pnpm test
+
+      - name: Upload Sentinel Web bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-web-dist
+          path: apps/web/dist
+
+      - name: Upload Sentinel Marketing bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-marketing-dist
+          path: apps/marketing/dist

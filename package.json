@@ -1,0 +1,20 @@
+{
+  "name": "sentinel-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sentinel — AI-Powered Cybersecurity Platform (Web + Native Desktop)",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @sentinel/api dev",
+    "dev:web": "pnpm --filter @sentinel/web dev",
+    "dev:marketing": "pnpm --filter @sentinel/marketing dev",
+    "dev:desktop": "pnpm --filter @sentinel/desktop dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
