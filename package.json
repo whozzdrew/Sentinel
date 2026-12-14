@@ -4,7 +4,11 @@
   "private": true,
   "description": "Sentinel — AI-Powered Cybersecurity Platform (Web + Native Desktop)",
   "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
+    "start": "node apps/api/dist/index.js",
     "dev:api": "pnpm --filter @sentinel/api dev",
     "dev:web": "pnpm --filter @sentinel/web dev",
     "dev:marketing": "pnpm --filter @sentinel/marketing dev",
